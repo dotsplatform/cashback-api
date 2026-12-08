@@ -21,11 +21,19 @@
             "Dotsplatform\\CashbackApi\\": "src/App"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Dotsplatform\\CashbackApi\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "laravel": {
             "providers": [
                 "Dotsplatform\\CashbackApi\\CashbackApiServiceProvider"
             ]
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
     }
 }
