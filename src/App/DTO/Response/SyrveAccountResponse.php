@@ -21,6 +21,7 @@ class SyrveAccountResponse
         private ?string $organizationId,
         private ?string $cashbackLoyaltyProgramWalletId,
         private bool $syncUsersToSyrveOnRegister,
+        private ?string $appGuestsCategoryId,
     ) {
     }
 
@@ -34,6 +35,7 @@ class SyrveAccountResponse
             $data['organizationId'] ?? null,
             $data['cashbackLoyaltyProgramWalletId'] ?? null,
             $data['syncUsersToSyrveOnRegister'] ?? true,
+            $data['appGuestsCategoryId'] ?? null,
         );
     }
 
@@ -47,6 +49,7 @@ class SyrveAccountResponse
             'organizationId' => $this->organizationId,
             'cashbackLoyaltyProgramWalletId' => $this->cashbackLoyaltyProgramWalletId,
             'syncUsersToSyrveOnRegister' => $this->syncUsersToSyrveOnRegister,
+            'appGuestsCategoryId' => $this->appGuestsCategoryId,
         ];
     }
 
@@ -102,5 +105,10 @@ class SyrveAccountResponse
     public function isNeedToSyncUsersToSyrveOnRegister(): bool
     {
         return $this->syncUsersToSyrveOnRegister;
+    }
+
+    public function getAppGuestsCategoryId(): ?string
+    {
+        return $this->appGuestsCategoryId;
     }
 }
