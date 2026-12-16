@@ -16,6 +16,7 @@ use Dotsplatform\CashbackApi\DTO\Request\Orders\StoreOrderDTO;
 use Dotsplatform\CashbackApi\DTO\Request\Orders\UpdateOrderPriceDTO;
 use Dotsplatform\CashbackApi\DTO\Request\StorePosterAccountRequestDTO;
 use Dotsplatform\CashbackApi\DTO\Request\StoreSyrveAccountRequestDTO;
+use Dotsplatform\CashbackApi\DTO\Request\Syrve\QueueSyrveAppGuestsCategoryAssignmentsRequestDTO;
 use Dotsplatform\CashbackApi\DTO\Request\Transactions\StoreUsersTransactionParamsDTO;
 use Dotsplatform\CashbackApi\DTO\Request\Transactions\TransactionsStatisticsDTO;
 use Dotsplatform\CashbackApi\DTO\Request\Transactions\UpdateTransactionNoteDTO;
@@ -29,8 +30,10 @@ use Dotsplatform\CashbackApi\DTO\Request\Users\UsersFiltersDTO;
 use Dotsplatform\CashbackApi\DTO\Response\Orders\ResponseOrderDTO;
 use Dotsplatform\CashbackApi\DTO\Response\PosterAccountResponse;
 use Dotsplatform\CashbackApi\DTO\Response\ResponseAccountDTO;
+use Dotsplatform\CashbackApi\DTO\Response\Syrve\CustomerCategories\SyrveCustomerCategoryOptionsList;
 use Dotsplatform\CashbackApi\DTO\Response\Syrve\Loyalty\SyrveLoyaltyProgramOptionsList;
 use Dotsplatform\CashbackApi\DTO\Response\Syrve\Organizations\SyrveOrganizationOptionsList;
+use Dotsplatform\CashbackApi\DTO\Response\Syrve\QueueSyrveAppGuestsCategoryAssignmentsResponse;
 use Dotsplatform\CashbackApi\DTO\Response\SyrveAccountResponse;
 use Dotsplatform\CashbackApi\DTO\Response\Transactions\ResponseTransactionDTO;
 use Dotsplatform\CashbackApi\DTO\Response\Transactions\SearchTransactionsFiltersDTO;
@@ -90,6 +93,8 @@ class CashbackClient extends HttpClient
 
     private const SYRVE_ACCOUNT_ORGANIZATION_OPTIONS = '/accounts/{account}/syrve/organizations/options';
     private const SYRVE_ACCOUNT_LOYALTY_PROGRAM_OPTIONS = '/accounts/{account}/syrve/loyalty/programs/options';
+    private const string SYRVE_ACCOUNT_CUSTOMER_CATEGORY_OPTIONS = '/accounts/{account}/syrve/customer-categories/options';
+    private const string SYRVE_ACCOUNT_APP_GUESTS_CATEGORY_ASSIGNMENTS = '/accounts/{account}/syrve/customer-categories/app-guests/assignments';
 
 
     public function getAccount(int $id): ResponseAccountDTO
@@ -721,6 +726,42 @@ class CashbackClient extends HttpClient
         }
 
         return SyrveLoyaltyProgramOptionsList::fromArray($response);
+    }
+
+    public function getSyrveAccountCustomerCategoryOptions(int $accountId): SyrveCustomerCategoryOptionsList
+    {
+        $url = $this->parseUrlParams(self::SYRVE_ACCOUNT_CUSTOMER_CATEGORY_OPTIONS, [
+            'account' => $accountId,
+        ]);
+        $params['json'] = true;
+        try {
+            $response = $this->get($url, $params);
+        } catch (Exception) {
+            return SyrveCustomerCategoryOptionsList::empty();
+        }
+        if (empty($response)) {
+            return SyrveCustomerCategoryOptionsList::empty();
+        }
+
+        return SyrveCustomerCategoryOptionsList::fromArray($response);
+    }
+
+    /**
+     * @throws ServerErrorException
+     * @throws UnprocessableEntityException
+     * @throws InvalidParamsDataException
+     * @throws NotFoundException
+     */
+    public function queueSyrveAppGuestsCategoryAssignments(
+        QueueSyrveAppGuestsCategoryAssignmentsRequestDTO $dto,
+    ): QueueSyrveAppGuestsCategoryAssignmentsResponse {
+        $url = $this->parseUrlParams(self::SYRVE_ACCOUNT_APP_GUESTS_CATEGORY_ASSIGNMENTS, [
+            'account' => $dto->getAccountId(),
+        ]);
+        $params['json'] = true;
+        $response = $this->post($url, $dto->toArray(), $params);
+
+        return QueueSyrveAppGuestsCategoryAssignmentsResponse::fromArray($response ?? []);
     }
 
     /**

@@ -17,6 +17,7 @@ class StoreSyrveAccountRequestDTO
         private ?string $organizationId,
         private ?string $cashbackLoyaltyProgramWalletId,
         private bool $syncUsersToSyrveOnRegister,
+        private ?string $appGuestsCategoryId,
     ) {
     }
 
@@ -29,6 +30,7 @@ class StoreSyrveAccountRequestDTO
             $data['organizationId'] ?? null,
             $data['cashbackLoyaltyProgramWalletId'] ?? null,
             $data['syncUsersToSyrveOnRegister'] ?? true,
+            $data['appGuestsCategoryId'] ?? null,
         );
     }
 
@@ -41,6 +43,7 @@ class StoreSyrveAccountRequestDTO
             'organizationId' => $this->organizationId,
             'cashbackLoyaltyProgramWalletId' => $this->cashbackLoyaltyProgramWalletId,
             'syncUsersToSyrveOnRegister' => $this->syncUsersToSyrveOnRegister,
+            'appGuestsCategoryId' => $this->appGuestsCategoryId,
         ];
     }
 
@@ -72,5 +75,23 @@ class StoreSyrveAccountRequestDTO
     public function isNeedToSyncUsersToSyrveOnRegister(): bool
     {
         return $this->syncUsersToSyrveOnRegister;
+    }
+
+    public function getAppGuestsCategoryId(): ?string
+    {
+        return $this->appGuestsCategoryId;
+    }
+
+    public function isAppGuestsCategoryConfigured(): bool
+    {
+        if (! $this->getApiLogin()) {
+            return false;
+        }
+
+        if (! $this->getOrganizationId()) {
+            return false;
+        }
+
+        return (bool) $this->getAppGuestsCategoryId();
     }
 }
