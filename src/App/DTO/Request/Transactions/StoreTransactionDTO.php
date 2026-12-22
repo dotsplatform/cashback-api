@@ -22,6 +22,7 @@ class StoreTransactionDTO implements Arrayable
         private ?string $createdByUserToken,
         private TransactionSource $transactionSource,
         private ?string $idempotencyKey = null,
+        private ?int $balanceValidForDays = null,
     ) {
     }
 
@@ -37,6 +38,7 @@ class StoreTransactionDTO implements Arrayable
                 TransactionSource::tryFrom($data['transactionSource'] ?? TransactionSource::DOTS->value)
                 ?? TransactionSource::DOTS,
             $data['idempotencyKey'] ?? null,
+            $data['balanceValidForDays'] ?? null,
         );
     }
 
@@ -54,6 +56,9 @@ class StoreTransactionDTO implements Arrayable
         // Sent only when set, so requests without a key stay exactly as before.
         if ($this->getIdempotencyKey() !== null) {
             $data['idempotencyKey'] = $this->getIdempotencyKey();
+        }
+        if ($this->getBalanceValidForDays() !== null) {
+            $data['balanceValidForDays'] = $this->getBalanceValidForDays();
         }
 
         return $data;
@@ -100,5 +105,13 @@ class StoreTransactionDTO implements Arrayable
     public function getIdempotencyKey(): ?string
     {
         return $this->idempotencyKey;
+    }
+
+    /**
+     * Number of days (1-3650) the whole balance stays valid after this credit, even if the account expiration is shorter.
+     */
+    public function getBalanceValidForDays(): ?int
+    {
+        return $this->balanceValidForDays;
     }
 }
