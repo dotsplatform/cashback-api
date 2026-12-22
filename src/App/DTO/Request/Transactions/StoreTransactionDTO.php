@@ -108,7 +108,7 @@ class StoreTransactionDTO implements Arrayable
     }
 
     /**
-     * Number of days (1-3650) the whole balance stays valid after this credit, even if the account expiration is shorter.
+     * Number of days (1-1830) the whole balance stays valid after this credit, even if the account expiration is shorter.
      */
     public function getBalanceValidForDays(): ?int
     {
