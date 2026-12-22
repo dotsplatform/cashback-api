@@ -35,4 +35,28 @@ class SyrveAccountResponseTest extends TestCase
         $this->assertSame('category-id', $response->getAppGuestsCategoryId());
         $this->assertSame('category-id', $response->toArray()['appGuestsCategoryId']);
     }
+
+    public function testExpectsDailyBalanceSyncOffFromOldCashbackResponse(): void
+    {
+        $response = SyrveAccountResponse::fromArray([
+            'id' => 'syrve-account-id',
+            'accountId' => '15',
+            'status' => 10,
+        ]);
+
+        $this->assertFalse($response->isNeedToSyncUsersBalanceDaily());
+    }
+
+    public function testExpectsDailyBalanceSync(): void
+    {
+        $response = SyrveAccountResponse::fromArray([
+            'id' => 'syrve-account-id',
+            'accountId' => '15',
+            'status' => 10,
+            'syncUsersBalanceDaily' => true,
+        ]);
+
+        $this->assertTrue($response->isNeedToSyncUsersBalanceDaily());
+        $this->assertTrue($response->toArray()['syncUsersBalanceDaily']);
+    }
 }

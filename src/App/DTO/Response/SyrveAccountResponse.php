@@ -22,6 +22,7 @@ class SyrveAccountResponse
         private ?string $cashbackLoyaltyProgramWalletId,
         private bool $syncUsersToSyrveOnRegister,
         private ?string $appGuestsCategoryId,
+        private bool $syncUsersBalanceDaily,
     ) {
     }
 
@@ -36,6 +37,7 @@ class SyrveAccountResponse
             $data['cashbackLoyaltyProgramWalletId'] ?? null,
             $data['syncUsersToSyrveOnRegister'] ?? true,
             $data['appGuestsCategoryId'] ?? null,
+            $data['syncUsersBalanceDaily'] ?? false,
         );
     }
 
@@ -50,6 +52,7 @@ class SyrveAccountResponse
             'cashbackLoyaltyProgramWalletId' => $this->cashbackLoyaltyProgramWalletId,
             'syncUsersToSyrveOnRegister' => $this->syncUsersToSyrveOnRegister,
             'appGuestsCategoryId' => $this->appGuestsCategoryId,
+            'syncUsersBalanceDaily' => $this->syncUsersBalanceDaily,
         ];
     }
 
@@ -105,6 +108,11 @@ class SyrveAccountResponse
     public function isNeedToSyncUsersToSyrveOnRegister(): bool
     {
         return $this->syncUsersToSyrveOnRegister;
+    }
+
+    public function isNeedToSyncUsersBalanceDaily(): bool
+    {
+        return $this->syncUsersBalanceDaily;
     }
 
     public function getAppGuestsCategoryId(): ?string
