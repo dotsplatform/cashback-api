@@ -79,4 +79,27 @@ class StoreSyrveAccountRequestDTOTest extends TestCase
 
         $this->assertFalse($dto->isAppGuestsCategoryConfigured());
     }
+
+    public function testExpectsDailyBalanceSyncOffWhenKeyIsAbsent(): void
+    {
+        $dto = StoreSyrveAccountRequestDTO::fromArray([
+            'accountId' => 15,
+            'status' => 10,
+        ]);
+
+        $this->assertFalse($dto->isNeedToSyncUsersBalanceDaily());
+        $this->assertFalse($dto->toArray()['syncUsersBalanceDaily']);
+    }
+
+    public function testExpectsDailyBalanceSyncInArray(): void
+    {
+        $dto = StoreSyrveAccountRequestDTO::fromArray([
+            'accountId' => 15,
+            'status' => 10,
+            'syncUsersBalanceDaily' => true,
+        ]);
+
+        $this->assertTrue($dto->isNeedToSyncUsersBalanceDaily());
+        $this->assertTrue($dto->toArray()['syncUsersBalanceDaily']);
+    }
 }
